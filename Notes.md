@@ -46,5 +46,5 @@ function_args = [{
 
 ```
 py2api/py2api/py2rest/input_trans.py
-input_output_decorator function in py2mint/deco.py, and others in that module
+transform_args and input_output_decorator functions in py2mint/deco.py, and others in that module
 ```
