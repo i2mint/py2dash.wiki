@@ -41,3 +41,8 @@ function_args = [{
     max: get_max_bt_for_seleted_source_tags
 }]
 ```
+
+## Resources that might help for input/output trans:
+
+py2api/py2api/py2rest/input_trans.py
+input_output_decorator function in py2mint/deco.py, and others in that module
