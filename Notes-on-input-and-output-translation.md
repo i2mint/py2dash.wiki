@@ -48,3 +48,39 @@ function_args = [{
 py2api/py2api/py2rest/input_trans.py
 transform_args and input_output_decorator functions in py2mint/deco.py, and others in that module
 ```
+
+# Aggregate elements
+
+https://stackoverflow.com/questions/56673277/plotly-dash-aggregate-inputs-and-outputs-to-reflect-complex-python-objects
+How can I use the aggregate of several html elements to signify an object. For example, say I had a python object named TaggedCoordinates, whose instances had attributes t.x, t.y, and t.tag. If I wanted to display such an instance in a page, or have a form to ask the user to input one, I’d use two numerical elements for x and y, and a string element for tag. In a call back, I’d have something like
+
+```python
+@callback(output, [input], [State(x_id), State(y_id), State(tag_id)])
+def store_tagged_coordinate(x, y, tag):
+	pass
+```
+
+But I would much rather have something like:
+
+```python
+@callback(output, [input], [State(tag_coord_id)])
+def store_tagged_coordinate(tag_coord):
+	pass
+```
+
+How can I achieve something like that?
+
+I could group the html elements in a div with a specific id (say `tag_coord_id`), but how would I then make dash understand that I want to get a "struct" or dict of it's constituents as a single python `tag_coord` variable.
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class TaggedCoord:
+    x: float
+    y: float
+    tag: str
+        
+def obj_for_div(d):
+    return TaggedCoord(*[c.value for c in d.children])
+```
